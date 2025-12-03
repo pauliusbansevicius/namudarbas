@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8">
+  <title>Atsinaujinančios energijos panelė</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="custom.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="header">
+    <h1>Atsinaujinančios energijos valdymo panelė</h1>
+    <p>Vėjo elektrinės simuliacijos vartotojo sąsaja</p>
+  </header>
+
+  <main class="dashboard">
+    <section class="cards">
+      <div class="card">
+        <h2>Generuojama galia</h2>
+        <p id="current-power" class="big-number">0 kW</p>
+      </div>
+
+      <div class="card">
+        <h2>Baterijos lygis</h2>
+        <div class="battery-wrapper">
+          <div class="battery">
+            <div id="battery-fill"></div>
+          </div>
+          <span id="battery-level">0%</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Laikas</h2>
+        <p id="current-time" class="big-number">--:--:--</p>
+      </div>
+
+      <div class="card">
+        <h2>Vėjo greitis</h2>
+        <p id="wind-speed" class="big-number">0.0 m/s</p>
+      </div>
+    </section>
+
+    <section class="chart-section">
+      <h2>Galios kitimas</h2>
+      <div class="chart-container">
+        <canvas id="powerChart"></canvas>
+      </div>
+    </section>
+
+    <section class="usage-section">
+      <div class="wind-slider-block">
+        <div class="wind-slider-top">
+          <span>Vėjo greitis</span>
+          <span id="wind-slider-value">8.0 m/s</span>
+        </div>
+        <input
+          type="range"
+          id="wind-slider"
+          min="0"
+          max="25"
+          step="0.1"
+          value="8.0"
+          disabled
+        >
+
+        <div class="wind-modes">
+          <label>
+            <input type="radio" name="wind-mode" value="auto" checked>
+            Automatinis
+          </label>
+          <label>
+            <input type="radio" name="wind-mode" value="manual">
+            Rankinis
+          </label>
+        </div>
+      </div>
+
+      <div class="extra-load-block">
+        <div class="extra-load-top">
+          <span>Papildoma apkrova / parduodama galia</span>
+          <span id="extra-load-value">0.0 kW</span>
+        </div>
+        <input
+          type="range"
+          id="extra-load-slider"
+          min="1"
+          max="100"
+          step="0.1"
+          value="0.0"
+        >
+      </div>
+
+      <h2>Elektros vartojimo konsolė</h2>
+
+      <div class="usage-devices">
+        <label class="device">
+          <input type="checkbox" class="device-toggle" data-power="0.06">
+          <span class="device-name">Virtuvės šviesa</span>
+          <span class="device-power">0.06 kW</span>
+        </label>
+
+        <label class="device">
+          <input type="checkbox" class="device-toggle" data-power="0.04">
+          <span class="device-name">Svetainės šviesa</span>
+          <span class="device-power">0.04 kW</span>
+        </label>
+
+        <label class="device">
+          <input type="checkbox" class="device-toggle" data-power="0.15">
+          <span class="device-name">Šaldytuvas</span>
+          <span class="device-power">0.15 kW</span>
+        </label>
+
+        <label class="device">
+          <input type="checkbox" class="device-toggle" data-power="0.80">
+          <span class="device-name">Skalbimo mašina</span>
+          <span class="device-power">0.80 kW</span>
+        </label>
+
+        <label class="device">
+          <input type="checkbox" class="device-toggle" data-power="0.12">
+          <span class="device-name">Kompiuteris</span>
+          <span class="device-power">0.12 kW</span>
+        </label>
+        <label class="device">
+          <input type="checkbox" class="device-toggle" data-power="0.10">
+          <span class="device-name">Kiemo apšvietimas</span>
+          <span class="device-power">0.10 kW</span>
+        </label>
+        <label class="device">
+          <input type="checkbox" class="device-toggle" data-power="24">
+          <span class="device-name">Boileris</span>
+          <span class="device-power">24 kW</span>
+        </label>
+        <label class="device">
+          <input type="checkbox" class="device-toggle" data-power="25">
+          <span class="device-name">Elektrinis pečius</span>
+          <span class="device-power">25 kW</span>
+        </label>
+      </div>
+
+      <div class="usage-summary">
+        <p>Viso vartojama: <span id="total-load">0.00 kW</span></p>
+        <p>Galutinė galia: <span id="net-power">0.00 kW</span></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="custom.js"></script>
+</body>
+</html>
